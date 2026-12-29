@@ -1,0 +1,991 @@
+/* ---------- Colours: change them here once ---------- */
+:root {
+  --navy: #0b1f4b;
+  --white: #ffffff;
+  --gold: #c9a227;
+  --gold-dark: #8a6a10; /* easier to read on white */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#fresh-ankara,
+section.lace,
+section.satin {
+  scroll-margin-top: 104px;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  color: var(--navy);
+  background: var(--white);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 32px;
+  min-height: 104px;
+  background: var(--white);
+  border-bottom: 3px solid var(--navy);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.logo-mark {
+  width: 60px;
+  height: 60px;
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  font-family: "Cormorant Garamond", serif;
+  line-height: 1;
+}
+.logo-text strong {
+  font-size: 46px;
+  letter-spacing: 3px;
+}
+.logo-text small {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 7px;
+  color: var(--gold-dark);
+}
+
+.main-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  margin: 0 auto;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 8px 0;
+  font:
+    500 16px Inter,
+    sans-serif;
+  color: var(--navy);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Animation 1: gold underline grows under a link */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link.active::after,
+.has-dropdown.open > .nav-link::after {
+  transform: scaleX(1);
+}
+
+.arrow {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.3s ease;
+}
+.open .arrow {
+  transform: translateY(1px) rotate(225deg);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.bag {
+  background: var(--navy);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: 24px;
+}
+
+/* ---------- Drop-down: floats above the hero ---------- */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  width: min(680px, calc(100% - 32px));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 24px 32px;
+  background: var(--white);
+  border-bottom: 3px solid var(--gold);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 16px 32px rgba(11, 31, 75, 0.15);
+
+  /* hidden until opened */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -10px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0.25s;
+}
+.open .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.column h3 {
+  font-size: 14px;
+  color: var(--gold-dark);
+  margin-bottom: 8px;
+}
+.column a {
+  display: block;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.column a:hover {
+  color: var(--gold-dark);
+}
+
+/* Animation 2: columns appear one by one */
+.column {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.open .column {
+  opacity: 1;
+  transform: translateY(0);
+}
+.open .column:nth-child(1) {
+  transition-delay: 0.05s;
+}
+.open .column:nth-child(2) {
+  transition-delay: 0.12s;
+}
+.open .column:nth-child(3) {
+  transition-delay: 0.19s;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: calc(100vh - 104px);
+  background: var(--navy);
+  color: var(--white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  align-items: center;
+  gap: 32px 56px;
+  padding: 32px 64px;
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.eyebrow {
+  color: var(--gold-dark);
+  font-weight: 600;
+  font-size: 14px;
+}
+.hero h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(40px, 5.5vw, 72px);
+  line-height: 1.05;
+}
+.hero-text p {
+  max-width: 460px;
+  line-height: 1.6;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.button {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+  padding: 14px 28px;
+  border: 2px solid var(--gold);
+  border-radius: 30px;
+  transition: transform 0.2s;
+}
+.button.outline {
+  background: transparent;
+  border-color: var(--navy);
+}
+.button:hover {
+  transform: translateY(-3px);
+}
+
+/* Slideshow */
+.slider {
+  height: clamp(260px, 52vh, 460px);
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 18px 36px rgba(11, 31, 75, 0.25);
+}
+.track {
+  display: flex;
+  height: 100%;
+  animation: slide 12s ease-in-out infinite;
+}
+.slider:hover .track {
+  animation-play-state: paused;
+}
+.slide {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  background-size: cover;
+  background-position: center;
+}
+.slide span {
+  background: var(--white);
+  color: var(--navy);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Each slide shows its photo; the pattern shows until you add the photo */
+.slide.ankara {
+  background-image:
+    url("Images/Ankara.jpg"),
+    radial-gradient(circle, var(--gold) 30%, var(--navy) 32%);
+  background-size:
+    cover,
+    48px 48px;
+}
+.slide.lace {
+  background-image:
+    url("Images/lace.jpg"),
+    repeating-linear-gradient(45deg, #8f9dc0 0 12px, #dde2ee 12px 24px);
+  background-size:
+    cover,
+    48px 48px;
+  background-position: center, center;
+}
+.slide.satin {
+  background-image:
+    url("Images/Satin.jpeg"),
+    repeating-linear-gradient(
+      115deg,
+      #c9a227 0 22px,
+      #f1dc93 34px,
+      #c9a227 50px
+    );
+}
+.slide.kampala {
+  background-image: url("Images/kamapala.png");
+  background-size: cover;
+  background-position: center;
+}
+
+@keyframes slide {
+  0%,
+  20% {
+    transform: translateX(0);
+  }
+  25%,
+  45% {
+    transform: translateX(-100%);
+  }
+  50%,
+  70% {
+    transform: translateX(-200%);
+  }
+  75%,
+  95% {
+    transform: translateX(-300%);
+  }
+  100% {
+    transform: translateX(-400%);
+  }
+}
+
+/* Selling points */
+.features {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  font-size: 14px;
+}
+.features li {
+  border-left: 3px solid var(--gold);
+  padding-left: 14px;
+}
+.features strong {
+  display: block;
+  font-size: 16px;
+}
+
+/* Text rises in when the page loads */
+.hero-text > * {
+  animation: rise 0.7s ease both;
+}
+.hero-text > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+.hero-text > :nth-child(3) {
+  animation-delay: 0.2s;
+}
+.hero-text > :nth-child(4) {
+  animation-delay: 0.3s;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- Tablets and phones ---------- */
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .site-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+    padding: 16px 20px;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+    flex: 0 0 auto;
+    align-self: center;
+    padding: 10px 18px;
+    font:
+      500 15px Inter,
+      sans-serif;
+    color: var(--navy);
+    background: none;
+    border: 2px solid var(--navy);
+    border-radius: 24px;
+  }
+
+  .main-nav {
+    display: none;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .main-nav.show {
+    display: flex;
+  }
+  .main-nav ul {
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    width: 100%;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .dropdown {
+    position: static;
+    display: none;
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 12px 16px;
+    transform: none;
+    box-shadow: none;
+  }
+  .open .dropdown {
+    display: grid;
+    transform: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 32px 20px;
+  }
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+/* ---------- Fresh Ankara ---------- */
+.fresh {
+  padding: 72px 0;
+  background: var(--white);
+}
+.fresh-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 0 64px 36px;
+}
+.fresh-label {
+  color: var(--gold-dark);
+  font-weight: 600;
+  font-size: 14px;
+}
+.fresh h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 1.1;
+}
+.fresh h2 span {
+  color: var(--gold-dark);
+}
+.fresh h2::after {
+  /* gold stitch line */
+  content: "";
+  display: block;
+  width: 180px;
+  margin: 6px 0 16px;
+  border-top: 4px dashed var(--gold);
+}
+.fresh-text {
+  max-width: 560px;
+  line-height: 1.7;
+}
+.fresh-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin-top: 18px;
+}
+.fresh-tags li {
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+.fresh-all {
+  border: 2px solid var(--navy);
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-weight: 600;
+}
+.fresh-all:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.shelf {
+  overflow: hidden;
+}
+.shelf-track {
+  display: flex;
+  width: max-content;
+  animation: glide 30s linear infinite;
+}
+.shelf:hover .shelf-track,
+.shelf:focus-within .shelf-track {
+  animation-play-state: paused;
+}
+@keyframes glide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.product {
+  flex: none;
+  width: 260px;
+  margin-right: 20px;
+  border: 1px solid #d5d9e2;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.print {
+  height: 240px;
+}
+.product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+}
+.price {
+  color: var(--gold-dark);
+  font-weight: 600;
+  font-size: 18px;
+}
+.add {
+  background: var(--navy);
+  color: var(--white);
+  border: 0;
+  border-radius: 24px;
+  padding: 10px 20px;
+  font:
+    600 13px Inter,
+    sans-serif;
+  cursor: pointer;
+}
+/* ---------- Blue dotted shelf ---------- */
+.shelf {
+  padding: 28px 0;
+  background:
+    radial-gradient(rgba(201, 162, 39, 0.18) 1.5px, transparent 2px) 0 0 / 28px
+      28px,
+    var(--navy);
+  border-top: 3px solid var(--gold);
+  border-bottom: 3px solid var(--gold);
+}
+.product {
+  background: var(--white);
+  color: var(--navy);
+  border: 2px solid var(--gold);
+  transition: translate 0.3s;
+}
+.product:hover {
+  translate: 0 -10px;
+}
+
+@media (max-width: 800px) {
+  .fresh-head {
+    padding: 0 20px 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf {
+    overflow-x: auto;
+  }
+}
+
+/* ---------- Lace Collection (no animation, fits one screen) ---------- */
+section.lace {
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 64px;
+  background: #f4f5f8;
+}
+.lace-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px 32px;
+}
+.lace-label {
+  color: var(--gold-dark);
+  font-weight: 600;
+  font-size: 13px;
+}
+.lace h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.1;
+}
+.lace h2 span {
+  color: var(--gold-dark);
+}
+.lace-text p {
+  max-width: 340px;
+  line-height: 1.5;
+}
+
+.lace-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  font-size: 13px;
+}
+.lace-points li {
+  border-top: 3px solid var(--gold);
+  padding-top: 8px;
+}
+.lace-points strong {
+  display: block;
+  font-size: 14px;
+}
+
+.spotlight {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+}
+.lace-grid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.feature,
+.lace-card {
+  background: var(--white);
+  border: 1px solid #d5d9e2;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.feature {
+  position: relative;
+  min-height: 0;
+}
+.feature .lace-print {
+  position: absolute;
+  inset: 0;
+}
+.feature-info {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--white);
+  border-radius: 12px;
+}
+.feature-info h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+}
+.lace-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.lace-card .lace-print {
+  flex: 1;
+  min-height: 0;
+}
+.lace-card .product-info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 10px 12px;
+}
+.lace-card h3 {
+  font-size: 15px;
+}
+.lace-card .price {
+  grid-column: 1;
+  font-size: 15px;
+}
+.lace-card .add {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 8px 12px;
+}
+.price small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--navy);
+}
+
+/* Lace photos. A lace pattern shows until you add each photo */
+.lace-print {
+  background:
+    var(--photo) center / cover,
+    radial-gradient(
+        circle,
+        transparent 7px,
+        var(--thread) 8px 9.5px,
+        transparent 10.5px
+      )
+      0 0 / 26px 26px,
+    radial-gradient(circle, var(--thread) 2.5px, transparent 3.5px) 13px 13px /
+      26px 26px,
+    var(--base);
+}
+.gold {
+  --photo: url("lace-gold.jpg");
+  --base: #c9a227;
+  --thread: #fff8e0;
+}
+.ivory {
+  --photo: url("lace-ivory.jpg");
+  --base: #efe6d2;
+  --thread: #8a7440;
+}
+.navy {
+  --photo: url("lace-navy.jpg");
+  --base: #0b1f4b;
+  --thread: #c7d2f0;
+}
+.wine {
+  --photo: url("lace-wine.jpg");
+  --base: #7b1e3a;
+  --thread: #f4c7d2;
+}
+.emerald {
+  --photo: url("lace-emerald.jpg");
+  --base: #0f5c4c;
+  --thread: #bfe8dc;
+}
+
+@media (max-width: 960px) {
+  .lace {
+    padding: 20px 16px;
+    gap: 12px;
+  }
+  .lace-points {
+    display: none;
+  } /* saves room on small screens */
+  .spotlight {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 0.6fr) minmax(0, 1.4fr);
+    gap: 10px;
+  }
+  .lace-grid {
+    gap: 10px;
+  }
+  .lace-card .product-info {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .lace-card .add {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* ---------- Satin and silk ---------- */
+section.satin {
+  height: 100vh;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px 64px;
+  color: var(--white);
+  background: var(--navy);
+}
+.satin-label {
+  color: #e8cc6e;
+  font-weight: 600;
+  font-size: 25px;
+}
+.satin h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1.1;
+}
+.satin h2 span {
+  color: #e8cc6e;
+}
+
+.satin-tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  flex: none;
+}
+.satin-tabs button {
+  flex: none;
+  padding: 10px 20px;
+  font:
+    600 14px Inter,
+    sans-serif;
+  color: var(--white);
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 24px;
+  cursor: pointer;
+}
+.satin-tabs button.on {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.satin-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 40px;
+}
+
+/* Silky shine that slowly moves. Photos sit on top when you add them */
+.drape {
+  --a: #0f2a66;
+  --b: #35569f;
+  --c: #a9bbe8;
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  background:
+    var(--photo, linear-gradient(transparent, transparent)) center / cover,
+    linear-gradient(
+        115deg,
+        var(--a) 0%,
+        var(--b) 18%,
+        var(--c) 30%,
+        var(--a) 46%,
+        var(--b) 62%,
+        var(--c) 74%,
+        var(--a) 100%
+      )
+      0 0 / 200% 100%;
+  animation: shine 10s ease-in-out infinite alternate;
+}
+@keyframes shine {
+  to {
+    background-position:
+      center,
+      100% 0;
+  }
+}
+
+.satin-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 0;
+}
+.satin-info h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1.1;
+}
+section.satin .satin-head > p:last-child,
+.satin-text,
+.satin-uses {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.satin-uses strong {
+  color: #e8cc6e;
+}
+.satin-price span {
+  font-size: 30px;
+  font-weight: 600;
+  color: #e8cc6e;
+}
+.yards {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.yards button {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  color: var(--white);
+  background: transparent;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.yards output {
+  min-width: 66px;
+  text-align: center;
+}
+.total {
+  font-size: 20px;
+}
+.satin-add {
+  padding: 13px 34px;
+  font:
+    600 15px Inter,
+    sans-serif;
+  color: var(--navy);
+  background: var(--gold);
+  border: 0;
+  border-radius: 30px;
+  cursor: pointer;
+}
+.satin-info.change {
+  animation: satin-in 0.5s ease;
+}
+@keyframes satin-in {
+  from {
+    opacity: 0;
+    translate: 20px 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .satin {
+    padding: 24px 16px;
+    gap: 12px;
+  }
+  .satin-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(100px, 1fr) auto;
+    gap: 14px;
+  }
+  .satin-info {
+    gap: 8px;
+  }
+}

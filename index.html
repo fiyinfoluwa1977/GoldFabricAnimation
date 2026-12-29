@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>GOLD Fabrics</title>
+    <meta
+      name="claude:search"
+      content="Home page header for GOLD Fabrics, a clothing and sewing materials shop. Navy, white and gold design with a Fabrics drop-down menu, a mobile menu and a simple animated hero."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#" aria-label="GOLD Fabrics home">
+        <svg class="logo-mark" viewBox="0 0 56 56" aria-hidden="true">
+          <circle cx="28" cy="28" r="27" fill="#0b1f4b" />
+          <path
+            d="M17 39 L40 16"
+            stroke="#c9a227"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+          <circle cx="37" cy="19" r="1.6" fill="#0b1f4b" />
+          <path
+            d="M37 19 C22 6 8 22 24 28 S44 46 26 46"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span class="logo-text"
+          ><strong>GOLD</strong><small>FABRICS</small></span
+        >
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        Menu
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a class="nav-link active" href="#">Home</a></li>
+          <li><a class="nav-link" href="#">Clothing</a></li>
+          <li class="has-dropdown">
+            <button
+              class="nav-link"
+              type="button"
+              aria-expanded="false"
+              aria-controls="fabrics-menu"
+            >
+              Fabrics <span class="arrow" aria-hidden="true"></span>
+            </button>
+
+            <div id="fabrics-menu" class="dropdown">
+              <div class="column">
+                <h3>By type</h3>
+                <a href="#fresh-ankara">Ankara</a>
+                <a href="#lace">Lace</a>
+                <a href="#satin">Silk and satin</a>
+                <a href="#">Cotton</a>
+              </div>
+              <div class="column">
+                <h3>By occasion</h3>
+                <a href="#">Wedding and aso ebi</a>
+                <a href="#">Office wear</a>
+                <a href="#">Casual</a>
+                <a href="#">Festive</a>
+              </div>
+              <div class="column">
+                <h3>Sew with it</h3>
+                <a href="#">Linings</a>
+                <a href="#">Zips and buttons</a>
+                <a href="#">Threads</a>
+                <a href="#">Trimmings</a>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav-link" href="#">Sewing Supplies</a></li>
+          <li><a class="nav-link" href="#">About</a></li>
+        </ul>
+
+        <div class="actions">
+          <a href="#">Search</a>
+          <a href="#">Sign in</a>
+          <a class="bag" href="#">Bag · 0</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">New fabrics in store</p>
+        <h1>Fabric that<br />fits your story</h1>
+        <p>Prints, lace and satin for weddings, work and everyday wear.</p>
+        <div class="buttons">
+          <a class="button" href="#">Shop fabrics</a>
+          <a class="button outline" href="#">Shop clothing</a>
+        </div>
+      </div>
+
+      <div class="slider">
+        <div class="track">
+          <div class="slide ankara"><span>Ankara</span></div>
+          <div class="slide lace"><span>Lace</span></div>
+          <div class="slide satin"><span>Satin</span></div>
+          <div class="slide kampala"><span>Kampala</span></div>
+          <div class="slide ankara" aria-hidden="true"><span>Ankara</span></div>
+        </div>
+      </div>
+
+      <ul class="features">
+        <li><strong>By the yard</strong> Buy what you need</li>
+        <li><strong>Matching supplies</strong> Linings, thread and zips</li>
+        <li><strong>Delivery</strong> [Where you deliver]</li>
+      </ul>
+    </main>
+    <section class="fresh" id="fresh-ankara">
+      <div class="fresh-head">
+        <div>
+          <p class="fresh-label">New in store</p>
+          <h2>Fresh <span>Ankara</span></h2>
+          <p class="fresh-text">
+            Bold wax prints for weddings, aso ebi, Sunday outfits and everyday
+            style. Pick the pattern that speaks for you, then sew it your way.
+          </p>
+          <ul class="fresh-tags">
+            <li>6 yards per piece</li>
+            <li>Bright and classic colours</li>
+            <li>Matching thread available</li>
+          </ul>
+        </div>
+        <a class="fresh-all" href="#">View all Ankara →</a>
+      </div>
+
+      <div class="shelf">
+        <div class="shelf-track"></div>
+      </div>
+    </section>
+
+    <section class="lace" id="lace">
+      <div class="lace-head">
+        <div>
+          <p class="lace-label">For your special days</p>
+          <h2>The Lace <span>Collection</span></h2>
+        </div>
+        <div class="lace-text">
+          <p>Lace for weddings, aso ebi and the days you want to remember.</p>
+        </div>
+      </div>
+
+      <ul class="lace-points">
+        <li>
+          <strong>Aso ebi orders</strong> Buying for a group? Ask us about
+          matching pieces.
+        </li>
+        <li>
+          <strong>5 yards per piece</strong> Enough to plan a full outfit.
+        </li>
+        <li>
+          <strong>Finishing supplies</strong> Linings and thread to match your
+          lace.
+        </li>
+      </ul>
+
+      <div class="spotlight">
+        <article class="feature">
+          <div class="lace-print gold"></div>
+          <div class="feature-info">
+            <div>
+              <p class="lace-label">Lace of the week</p>
+              <h3>Gold Petal</h3>
+              <p class="price">₦60,000 <small>/ 5 yards</small></p>
+            </div>
+            <button class="add" type="button">Add to bag</button>
+          </div>
+        </article>
+
+        <div class="lace-grid">
+          <article class="lace-card">
+            <div class="lace-print ivory"></div>
+            <div class="product-info">
+              <h3>Ivory Bloom</h3>
+              <p class="price">₦45,000 <small>/ 5 yards</small></p>
+              <button class="add" type="button">Add to bag</button>
+            </div>
+          </article>
+          <article class="lace-card">
+            <div class="lace-print navy"></div>
+            <div class="product-info">
+              <h3>Navy Net</h3>
+              <p class="price">₦52,000 <small>/ 5 yards</small></p>
+              <button class="add" type="button">Add to bag</button>
+            </div>
+          </article>
+          <article class="lace-card">
+            <div class="lace-print wine"></div>
+            <div class="product-info">
+              <h3>Wine Diamond</h3>
+              <p class="price">₦48,000 <small>/ 5 yards</small></p>
+              <button class="add" type="button">Add to bag</button>
+            </div>
+          </article>
+          <article class="lace-card">
+            <div class="lace-print emerald"></div>
+            <div class="product-info">
+              <h3>Emerald Drop</h3>
+              <p class="price">₦55,000 <small>/ 5 yards</small></p>
+              <button class="add" type="button">Add to bag</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="satin" id="satin">
+      <div class="satin-head">
+        <p class="satin-label">Satin and silk</p>
+        <h2>What will you <span>sew?</span></h2>
+        <p>Pick an occasion and we will show you the fabric for it.</p>
+      </div>
+
+      <div class="satin-tabs">
+        <button type="button" class="on" aria-pressed="true">
+          Corporate wear
+        </button>
+        <button type="button" aria-pressed="false">Senator style</button>
+        <button type="button" aria-pressed="false">Weddings</button>
+        <button type="button" aria-pressed="false">Evening out</button>
+        <button type="button" aria-pressed="false">Night and lounge</button>
+      </div>
+
+      <div class="satin-stage">
+        <div class="drape"></div>
+        <div class="satin-info">
+          <h3 class="satin-name">Satin-back crepe</h3>
+          <p class="satin-text">
+            Smooth with a quiet shine, so it looks smart at work.
+          </p>
+          <p class="satin-uses">
+            <strong>Sew:</strong>
+            <span>Office blouses, pencil skirts, shift dresses</span>
+          </p>
+          <p class="satin-price"><span>₦4,500</span> per yard</p>
+          <div class="yards">
+            <button type="button" class="minus" aria-label="One yard less">
+              −
+            </button>
+            <output>3 yards</output>
+            <button type="button" class="plus" aria-label="One yard more">
+              +
+            </button>
+            <strong class="total">₦13,500</strong>
+          </div>
+          <button type="button" class="satin-add">Add to bag</button>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
